@@ -31,7 +31,7 @@ downloadUrl: "https://github.com/Omarsh123/Dental-Lab-Management/releases/downlo
 
 ## The problem
 
-<mark class="todo">PLACEHOLDER: how labs work today (paper case slips? phone orders? missed delivery dates?) and what that costs them.</mark>
+Most small dental labs keep their work in paper notebooks and Excel sheets: one place for the cases that came in, another for what each doctor has paid. Finding out whether a case is ready, or how much a doctor still owes, means flipping pages or scrolling through rows, and at the end of the month someone has to add it all up by hand. A missed line is a case delivered late or money never collected.
 
 ## What I built
 
@@ -55,4 +55,4 @@ The screenshots show a demo lab with made-up doctors and patients.
 
 ## Outcome
 
-<mark class="todo">PLACEHOLDER: any real feedback from a lab (with permission).</mark>
+Dental Lab Management is on sale, with a free three-day demo. <mark class="todo">PLACEHOLDER: any real feedback from a lab (with permission).</mark>

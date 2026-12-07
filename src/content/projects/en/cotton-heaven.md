@@ -47,8 +47,10 @@ The screenshots show a demo shop with made-up products, customers and sales.
 
 ## Decisions that shaped it
 
-<mark class="todo">PLACEHOLDER: one or two decisions, e.g. why desktop, how fast a sale has to be at the counter, how it handles a busy Saturday.</mark>
+**Works without the internet.** Everything runs on the shop's own computer, with its data in a local database. When the internet drops, the till keeps working, and nothing depends on a server somewhere else.
+
+**Paid once, no subscription.** A small shop counts every monthly bill, so Cotton Heaven is sold for a one-time price of $250, with nothing to pay after that.
 
 ## Outcome
 
-Cotton Heaven is a commercial product, sold to real shops. <mark class="todo">PLACEHOLDER: what changed for the shops, and a quote from an owner (with permission).</mark>
+Cotton Heaven is a commercial product, sold to real shops. For the shops using it, the daily closing and the stock count now take minutes instead of hours. <mark class="todo">PLACEHOLDER: a quote from an owner (with permission).</mark>

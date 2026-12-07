@@ -16,6 +16,9 @@ coverAlt: Smile Time patient profile with treatment history, prices, payment sta
 gallery:
   - { src: ../../../assets/projects/smile-time.png, alt: "Smile Time dashboard with patient, revenue and expense totals, a WhatsApp reminder prompt and a revenue versus expenses chart", caption: "Dashboard: the day's numbers and who still needs a reminder." }
   - { src: ../../../assets/projects/smile-time-calendar.png, alt: "Smile Time weekly appointment calendar with bookings for several doctors", caption: "Week view of the appointment calendar, filterable by doctor." }
+  - { src: ../../../assets/projects/smile-time-chart.png, alt: "Smile Time treatment form with priced treatment buttons and a tooth chart where a filling, a crown and an implant are marked on different teeth in different colours", caption: "Charting a visit: pick a treatment, click the teeth, and the price adds up." }
+  - { src: ../../../assets/projects/smile-time-invoice.png, alt: "Smile Time invoice for an implant showing the amount paid, the balance due and a partial payment badge", caption: "An invoice with a part payment and the balance still due." }
+  - { src: ../../../assets/projects/smile-time-balances.png, alt: "Smile Time treatments and payments list with paid, partial and unpaid rows and an outstanding balance total", caption: "Who owes what: every treatment with its balance, and the clinic's outstanding total." }
 metrics:
   - { value: "$200", label: "one-time price" }
   - { value: "$0", label: "monthly fees" }
@@ -52,7 +55,7 @@ Smile Time is a Windows program that covers a clinic's whole day and runs withou
 
 **Priced like a tool, not a subscription.** $200 once, with a 3-day free trial. For a one- or two-chair practice, a monthly fee is often the reason not to use software at all.
 
-**Built around the front desk.** The screens follow the order of a real visit: find the patient, book or open the appointment, chart the treatment, take a payment. <!-- TODO: confirm this matches the real screen flow. -->
+**Built around the front desk.** The screens follow the order of a real visit: find the patient, and from their file book the next appointment, add the treatment or a treatment plan, and take a payment, all without leaving the page.
 
 ## Outcome
 

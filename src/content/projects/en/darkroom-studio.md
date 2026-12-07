@@ -16,6 +16,8 @@ gallery:
   - { src: ../../../assets/projects/darkroom-studio-controls.png, alt: "Darkroom Studio controls: seven presets, opacity, contrast, sepia, grain, light leak and halation sliders, and ten blend mode buttons", caption: "Presets, film sliders and the ten blend modes." }
   - { src: ../../../assets/projects/darkroom-studio-presets.png, alt: "The same portrait and landscape rendered with four presets: Classic, Noir, Golden and Dusk", caption: "One pair of photos, four presets: Classic, Noir, Golden, Dusk." }
 demo: darkroom
+links:
+  - { label: "Source code on GitHub", href: "https://github.com/aiiotcenter/DoubleExposureGenerator" }
 metrics:
   - { value: "10", label: "blend modes" }
   - { value: "7", label: "presets" }
