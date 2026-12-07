@@ -4,10 +4,10 @@ summary: A browser kiosk that makes double exposure portraits the way an analogu
 group: graduation
 order: 2
 kind: Browser kiosk · Senior project
-role: "[PLACEHOLDER: role]"
+role: Solo project, design and development
 status: Senior project, Near East University
 platform: Any modern browser, kiosk mode
-year: "[PLACEHOLDER: year]"
+year: "2026"
 stack: ["HTML5", "CSS3", "Vanilla JavaScript", "Canvas", "MediaPipe SelfieSegmentation", "Web Workers", "OffscreenCanvas", "Ably Realtime", "ImgBB"]
 art: darkroom
 cover: ../../../assets/projects/darkroom-studio.png
@@ -22,8 +22,6 @@ metrics:
   - { value: "0", label: "lines of server code" }
   - { value: "[PLACEHOLDER]", label: "seconds to develop an exposure", todo: true }
 todos:
-  - "Year and role"
-  - "Rights to publish the sample portrait in the screenshots"
   - "How long one exposure takes to develop on the kiosk"
 ---
 

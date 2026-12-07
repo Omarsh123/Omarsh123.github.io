@@ -8,7 +8,7 @@ role: Design and development
 status: Sold to retail shops
 price: "$250"
 platform: Windows
-year: "[PLACEHOLDER: year]"
+year: "2026"
 stack: ["Python", "Flask", "SQLite", "SQLAlchemy", "ReportLab", "Waitress"]
 art: retail
 cover: ../../../assets/projects/cotton-heaven.png
@@ -22,8 +22,6 @@ metrics:
   - { value: "$0", label: "monthly fees" }
   - { value: "2", label: "languages: English and Arabic" }
 todos:
-  - "Year"
-  - "Confirm the feature list below"
   - "A shop owner quote (with permission)"
 trialDays: 3
 downloadUrl: https://github.com/Omarsh123/Cotton-Heaven/releases/download/demo-v1/CottonHeaven_Demo_3Days.zip

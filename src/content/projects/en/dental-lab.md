@@ -4,11 +4,11 @@ summary: Offline case tracking and accounting for dental labs, from the day a ca
 group: dental
 order: 2
 kind: Windows desktop · Commercial product
-role: "[PLACEHOLDER: role]"
+role: Design, development, sales and support
 status: On sale, with a 3-day free trial
 price: "$150"
 platform: Windows, fully offline
-year: "[PLACEHOLDER: year]"
+year: "2025"
 stack: ["Electron", "React", "TypeScript", "Prisma", "SQLite", "Tailwind CSS", "Recharts", "ExcelJS"]
 art: lab
 cover: ../../../assets/projects/dental-lab.png
@@ -23,7 +23,6 @@ metrics:
   - { value: "7", label: "built-in reports" }
 todos:
   - "Demo website URL (demoUrl), if you make one"
-  - "Year and your role"
   - "The problem section: how labs worked before"
   - "Real feedback from a lab (with permission)"
 trialDays: 3

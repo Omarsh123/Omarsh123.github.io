@@ -4,10 +4,10 @@ summary: Builds a university exam timetable from Excel lists of courses, rooms a
 group: graduation
 order: 1
 kind: Web app · Official graduation project (SWE492)
-role: "[PLACEHOLDER: role, e.g. team lead / full-stack developer]"
+role: Solo project, design and development
 status: Graduation project, Near East University
 platform: Web
-year: "[PLACEHOLDER: year]"
+year: "2025"
 stack: ["Node.js", "Express", "SQLite", "ExcelJS"]
 art: scheduler
 cover: ../../../assets/projects/exam-scheduler.png
@@ -15,12 +15,9 @@ coverAlt: Exam Scheduler timetable by date, each room listing its exams with cou
 gallery:
   - { src: ../../../assets/projects/exam-scheduler-setup.png, alt: "Exam Scheduler setup screen for uploading rooms and staff spreadsheets and choosing the exam dates", caption: "Setup: upload rooms and staff from Excel, pick the exam dates." }
   - { src: ../../../assets/projects/exam-scheduler-report.png, alt: "Exam Scheduler result: a success message and a report of exams split across rooms", caption: "After a run: what was placed, and which exams were split across rooms." }
-metrics:
-  - { value: "[PLACEHOLDER]", label: "exams scheduled in testing", todo: true }
-  - { value: "[PLACEHOLDER]", label: "hard-constraint violations", todo: true }
+metrics: []
 todos:
-  - "Year and your role (solo or team?)"
-  - "Real numbers from testing (courses, students, rooms, run time)"
+  - "Supervisor feedback or grade"
 ---
 
 ## The problem

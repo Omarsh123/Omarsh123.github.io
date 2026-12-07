@@ -8,7 +8,7 @@ role: Design, development, sales and support
 status: On sale, sold directly to clinics
 platform: Windows, fully offline
 price: $200 one-time
-year: "[PLACEHOLDER: year]"
+year: "2025"
 stack: ["Python", "Flask", "SQLite"]
 art: clinic
 cover: ../../../assets/projects/smile-time-patient.png
@@ -21,7 +21,6 @@ metrics:
   - { value: "$0", label: "monthly fees" }
   - { value: "1–5", label: "dentists per clinic" }
 todos:
-  - "Year of first release"
   - "A client quote (only with their permission)"
 trialDays: 3
 downloadUrl: "https://github.com/Omarsh123/Smile-Time/releases/download/demo-v1/SmileTime_Demo_Setup.exe"
