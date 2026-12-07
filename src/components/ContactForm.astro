@@ -1,0 +1,123 @@
+---
+import { t, type Locale } from '@/i18n/config';
+import profile from '@/content/profile.json';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const ui = t(locale);
+const hasService = Boolean(profile.form.accessKey);
+// With a Web3Forms key the form posts there (works without JS too).
+// Without one it falls back to the visitor's email app (mailto).
+const action = hasService ? profile.form.endpoint : `mailto:${profile.email}`;
+---
+
+<form
+  class="contact-form"
+  action={action}
+  method="post"
+  enctype={hasService ? undefined : 'text/plain'}
+  data-contact-form
+  data-mode={hasService ? 'service' : 'mailto'}
+  data-email={profile.email}
+  data-msg-sending={ui.contact.sending}
+  data-msg-sent={ui.contact.sent}
+  data-msg-error={ui.contact.error}
+  aria-labelledby="form-title"
+>
+  <h3 id="form-title" class="text-h4">{ui.contact.formTitle}</h3>
+  {hasService && <input type="hidden" name="access_key" value={profile.form.accessKey} />}
+  {hasService && <input type="hidden" name="subject" value="Portfolio enquiry" />}
+  {hasService && <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />}
+
+  <div class="mt-6 space-y-5">
+    <div>
+      <label for="cf-name" class="field-label">{ui.contact.name}</label>
+      <input id="cf-name" name="name" type="text" autocomplete="name" required class="field" />
+    </div>
+    <div>
+      <label for="cf-email" class="field-label">{ui.contact.email}</label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" required class="field" dir="ltr" />
+    </div>
+    <div>
+      <label for="cf-message" class="field-label">{ui.contact.message}</label>
+      <textarea id="cf-message" name="message" rows="5" required class="field resize-y"></textarea>
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary mt-6 w-full justify-center sm:w-auto">{ui.contact.send}</button>
+  {!hasService && <p class="mt-3 text-[0.875rem] text-ink-2">{ui.contact.fallbackNote}</p>}
+  <p class="mt-4 min-h-6 text-[0.95rem]" role="status" aria-live="polite" data-form-status></p>
+</form>
+
+<style>
+  .field-label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.9rem;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    border-radius: 0.75rem;
+    font: inherit;
+    transition: border-color 160ms var(--ease-out-soft);
+  }
+  .field:hover {
+    border-color: var(--ink-2);
+  }
+  .field:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
+    border-color: var(--ink);
+  }
+  .field:user-invalid {
+    border-color: var(--accent);
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-form-status]')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const label = button.textContent ?? '';
+
+    form.addEventListener('submit', async (event) => {
+      if (!form.checkValidity()) return;
+      event.preventDefault();
+      const data = new FormData(form);
+
+      if (form.dataset.mode === 'mailto') {
+        const subject = encodeURIComponent(`Portfolio enquiry from ${data.get('name')}`);
+        const body = encodeURIComponent(`${data.get('message')}\n\n${data.get('name')} <${data.get('email')}>`);
+        window.location.href = `mailto:${form.dataset.email}?subject=${subject}&body=${body}`;
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = form.dataset.msgSending ?? label;
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: data,
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.success === false) throw new Error('send failed');
+        form.reset();
+        status.textContent = form.dataset.msgSent ?? '';
+      } catch {
+        status.textContent = form.dataset.msgError ?? '';
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  }
+</script>

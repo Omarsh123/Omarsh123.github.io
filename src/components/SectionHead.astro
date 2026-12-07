@@ -1,0 +1,32 @@
+---
+/** Section opener: a glowing gradient rule, the heading, and an optional intro set beside it. */
+interface Props { id: string; title: string; intro?: string }
+const { id, title, intro } = Astro.props;
+---
+
+<header class="section-head relative grid gap-6 pt-8 md:grid-cols-12 md:gap-8">
+  <h2 id={id} class="max-w-[20ch] text-h2 md:col-span-7">{title}</h2>
+  {intro && <p class="max-w-[46ch] text-lead text-ink-2 md:col-span-5 md:pt-3">{intro}</p>}
+</header>
+
+<style>
+  /* Teal into blue, fading out: replaces the plain ink hairline. */
+  .section-head::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2) 35%, var(--rule) 70%, transparent);
+  }
+  .section-head::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    inset-inline-start: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 12px 2px color-mix(in oklab, var(--accent) 70%, transparent);
+  }
+</style>

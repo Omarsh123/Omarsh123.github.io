@@ -1,0 +1,49 @@
+---
+/**
+ * A slow, endless strip of the technologies used across the projects, between the hero and the work.
+ * Decorative: screen readers get the same list once as plain text. With reduced motion it stands still.
+ */
+import { isPlaceholder, type Project } from '@/lib/content';
+
+interface Props { projects: Project[]; label: string }
+const { projects, label } = Astro.props;
+const items = [...new Set(projects.flatMap((p) => p.data.stack).filter((s) => !isPlaceholder(s)))];
+---
+
+<section class="marquee relative overflow-hidden border-y border-rule py-5" aria-label={label}>
+  <p class="sr-only">{items.join(', ')}</p>
+  <div class="track flex w-max" aria-hidden="true">
+    {[0, 1].map(() => (
+      <ul class="flex shrink-0 items-center">
+        {items.map((s, i) => (
+          <li class="flex items-center">
+            <span class={`px-6 font-display text-[clamp(1.25rem,1rem+1vw,1.875rem)] ${i % 3 === 1 ? 'text-grad italic' : 'text-ink-2'}`}>{s}</span>
+            <span class="star">✦</span>
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</section>
+
+<style>
+  .marquee {
+    background: color-mix(in oklab, var(--paper-2) 55%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .star {
+    font-size: 0.85rem;
+    color: var(--accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .track {
+      /* Own layer and a late start, so the scroll never costs the first load. */
+      will-change: transform;
+      animation: marquee 48s linear 2s infinite;
+    }
+    .marquee:hover .track { animation-play-state: paused; }
+  }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  :global([dir='rtl']) .track { animation-direction: reverse; }
+</style>

@@ -1,0 +1,251 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectCover from '@/components/ProjectCover.astro';
+import DarkroomDemo from '@/components/DarkroomDemo.astro';
+import Icon from '@/components/Icon.astro';
+import { showTodos } from '@/lib/flags';
+import { langParam, localeList, localePath, t, type Locale } from '@/i18n/config';
+import { getProjects, isPlaceholder, type Project } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const locale of localeList) {
+    const projects = await getProjects(locale);
+    for (const [i, project] of projects.entries()) {
+      paths.push({
+        params: { lang: langParam(locale), slug: project.slug },
+        props: {
+          locale,
+          project,
+          prev: projects[(i - 1 + projects.length) % projects.length],
+          next: projects[(i + 1) % projects.length],
+          index: i + 1,
+        },
+      });
+    }
+  }
+  return paths;
+}
+
+interface Props { locale: Locale; project: Project; prev: Project; next: Project; index: number }
+const { locale, project, prev, next, index } = Astro.props;
+const ui = t(locale);
+const { data } = project;
+const { Content } = await render(project);
+
+const meta = [
+  { label: ui.case.role, value: data.role },
+  { label: ui.case.year, value: data.year },
+  { label: ui.case.status, value: data.status },
+  { label: ui.case.platform, value: data.platform },
+  { label: ui.case.price, value: data.price },
+  { label: ui.case.trialMeta, value: data.trialDays ? ui.case.trialDays.replace('{n}', String(data.trialDays)) : undefined },
+].filter((m) => m.value && (showTodos || !isPlaceholder(m.value)));
+const stack = data.stack.filter((s) => showTodos || !isPlaceholder(s));
+const metrics = data.metrics.filter((m) => showTodos || !m.todo);
+const home = localePath(locale, '/');
+const num = String(index).padStart(2, '0');
+const groupLabel = ui.work.groups[data.group];
+// Free trial: a live demo button when demoUrl is real; otherwise visitors are sent to contact.
+const trial = data.trialDays;
+const demoReady = !!data.demoUrl && !isPlaceholder(data.demoUrl);
+const downloadReady = !!data.downloadUrl && !isPlaceholder(data.downloadUrl);
+const trialBody = demoReady && downloadReady ? ui.case.trialBodyBoth
+  : demoReady ? ui.case.trialBody
+  : downloadReady ? ui.case.trialBodyDownload
+  : ui.case.trialBodyAsk;
+const missing = [!demoReady && data.demoUrl && 'demoUrl', !downloadReady && data.downloadUrl && 'downloadUrl'].filter(Boolean).join(', ');
+const fill = (str: string) => str.replace('{n}', String(trial));
+const fmt = (v?: string) => (v && isPlaceholder(v) ? 'todo-mark' : '');
+---
+
+<BaseLayout locale={locale} title={data.title} description={data.summary} type="article">
+  <article>
+    <header class="container-x pb-12 pt-10 sm:pt-14 lg:pb-16">
+      <a href={`${home}#work`} class="inline-flex min-h-11 items-center gap-2 text-[0.95rem] text-ink-2 no-underline hover:text-ink">
+        <Icon name="arrow" class="flip-rtl rotate-180" size={16} />
+        {ui.case.back}
+      </a>
+      <h1 class={`mt-10 max-w-[16ch] text-h1 ${isPlaceholder(data.title) ? 'text-h2' : ''}`}>{data.title}</h1>
+      <p class="mt-6 max-w-[48ch] text-lead text-ink-2">{data.summary}</p>
+      <p class="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[0.95rem] text-ink-2">
+        <span class="font-display text-grad tabular-nums">{num}</span>
+        <span>{groupLabel}</span>
+        <span aria-hidden="true">·</span>
+        <span class={fmt(data.kind)}>{data.kind}</span>
+      </p>
+    </header>
+
+    <div class="container-x">
+      <ProjectCover
+        locale={locale}
+        cover={data.cover}
+        alt={data.coverAlt ?? data.title}
+        art={data.art}
+        frames={data.gallery}
+        id={`case-cover-${project.slug}`}
+        controls
+        ratio="16 / 9"
+        priority
+        sizes="(min-width: 1320px) 1240px, 100vw"
+      />
+    </div>
+
+    {
+      trial && (
+        <div class="container-x pt-12 lg:pt-16">
+          <section class="trial card relative overflow-hidden p-6 sm:p-8 lg:p-10" aria-labelledby="trial-title">
+            <span class="trial-glow" aria-hidden="true"></span>
+            <div class="relative grid gap-6 md:grid-cols-12 md:items-center md:gap-8">
+              <div class="md:col-span-8">
+                <p class="chip trial-chip">{fill(ui.case.trialTag)}</p>
+                <h2 id="trial-title" class="mt-4 text-h3">{fill(ui.case.trialTitle)}</h2>
+                <p class="mt-3 max-w-[52ch] text-ink-2">{fill(trialBody)}</p>
+                {downloadReady && <p class="mt-3 max-w-[60ch] text-[0.875rem] text-ink-2">{ui.case.trialWindowsNote}</p>}
+              </div>
+              <div class="flex flex-wrap gap-3 md:col-span-4 md:flex-col md:items-end">
+                {demoReady && (
+                  <a href={data.demoUrl} target="_blank" rel="noopener" class="btn btn-primary">
+                    {ui.case.trialCta}
+                    <Icon name="arrow-up-right" size={16} />
+                  </a>
+                )}
+                {downloadReady && (
+                  <a href={data.downloadUrl} class={`btn ${demoReady ? 'btn-ghost' : 'btn-primary'}`}>
+                    <Icon name="download" size={16} />
+                    {ui.case.trialDownload}
+                  </a>
+                )}
+                {!demoReady && !downloadReady && (
+                  <a href={`${home}#contact`} class="btn btn-primary">
+                    {ui.case.trialAsk}
+                    <Icon name="arrow" size={16} class="flip-rtl" />
+                  </a>
+                )}
+                {showTodos && missing && <span class="todo-mark self-center">{ui.todo}: {missing}</span>}
+              </div>
+            </div>
+          </section>
+        </div>
+      )
+    }
+
+    {
+      data.demo === 'darkroom' && (
+        <section class="container-x pt-16 lg:pt-24" aria-labelledby="demo-title">
+          <h2 id="demo-title" class="mb-8 border-t border-rule pt-6 text-h3">{ui.case.demoTitle}</h2>
+          <DarkroomDemo locale={locale} />
+        </section>
+      )
+    }
+
+    <div class="container-x grid gap-12 py-16 md:grid-cols-12 md:gap-8 lg:py-24">
+      <aside class="md:col-span-4 lg:col-span-3">
+        <div class="md:sticky md:top-24">
+          <dl class="border-t border-rule">
+            {meta.map((m) => (
+              <div class="border-b border-rule py-4">
+                <dt class="eyebrow">{m.label}</dt>
+                <dd class={`mt-1 ${fmt(m.value)}`}>{m.value}</dd>
+              </div>
+            ))}
+            {stack.length > 0 && (
+              <div class="border-b border-rule py-4">
+                <dt class="eyebrow">{ui.case.stack}</dt>
+                <dd class="mt-2">
+                  <ul class="flex flex-wrap gap-2">
+                    {stack.map((s) => (
+                      <li class={`chip ${fmt(s)}`}>{s}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            )}
+            {data.links.length > 0 && (
+              <div class="border-b border-rule py-4">
+                <dt class="eyebrow">{ui.case.links}</dt>
+                <dd class="mt-2 space-y-1">
+                  {data.links.map((l) => (
+                    <a href={l.href} class="link-u flex items-center gap-1" target="_blank" rel="noopener noreferrer">
+                      {l.label} <Icon name="arrow-up-right" size={14} />
+                    </a>
+                  ))}
+                </dd>
+              </div>
+            )}
+          </dl>
+        </div>
+      </aside>
+
+      <div class="md:col-span-8 lg:col-span-8 lg:col-start-5">
+        {metrics.length > 0 && (
+          <section aria-labelledby="metrics-title" class="mb-16">
+            <h2 id="metrics-title" class="sr-only">{ui.case.metrics}</h2>
+            <ul class="metrics grid grid-cols-2 gap-px border border-rule bg-rule" style={`--cols:${Math.min(metrics.length, 4)}`}>
+              {metrics.map((m) => (
+                <li class="bg-paper p-5">
+                  <p class={m.todo ? 'todo-mark inline-block max-w-full text-[0.875rem] [overflow-wrap:anywhere]' : 'font-display text-h3 leading-none'}>{m.value}</p>
+                  <p class="mt-2 text-[0.875rem] text-ink-2">{m.label}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <div class="prose-case">
+          <Content />
+        </div>
+
+        {data.gallery.length > 0 && (
+          <div class="mt-16 grid gap-8">
+            {data.gallery.map((g) => (
+              <figure>
+                <Image src={g.src} alt={g.alt} widths={[640, 1024, 1600]} sizes="(min-width: 1024px) 66vw, 100vw" class="w-full bg-paper-2" />
+                {g.caption && <figcaption class="mt-2 text-[0.875rem] text-ink-2">{g.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+
+    <nav class="border-t border-rule" aria-label={ui.work.allWork}>
+      <div class="container-x grid sm:grid-cols-2">
+        <a href={localePath(locale, `/work/${prev.slug}/`)} class="group flex min-h-28 flex-col justify-center gap-1 border-b border-rule py-8 no-underline sm:border-b-0 sm:border-e sm:pe-8">
+          <span class="eyebrow flex items-center gap-2"><Icon name="arrow" size={14} class="flip-rtl rotate-180" />{ui.case.previous}</span>
+          <span class="font-display text-h4 group-hover:text-accent-ink">{prev.data.title}</span>
+        </a>
+        <a href={localePath(locale, `/work/${next.slug}/`)} class="group flex min-h-28 flex-col items-end justify-center gap-1 py-8 text-end no-underline sm:ps-8">
+          <span class="eyebrow flex items-center gap-2">{ui.case.next}<Icon name="arrow" size={14} class="flip-rtl" /></span>
+          <span class="font-display text-h4 group-hover:text-accent-ink">{next.data.title}</span>
+        </a>
+      </div>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .trial {
+    border-color: color-mix(in oklab, var(--accent) 40%, var(--rule));
+  }
+  .trial-glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(30rem 18rem at 0% 0%, color-mix(in oklab, var(--accent) 18%, transparent), transparent 70%),
+      radial-gradient(30rem 18rem at 100% 100%, color-mix(in oklab, var(--accent-2) 20%, transparent), transparent 70%);
+    pointer-events: none;
+  }
+  .trial-chip {
+    border-color: color-mix(in oklab, var(--accent) 55%, transparent);
+    color: var(--accent-ink);
+  }
+
+  .metrics > li:last-child:nth-child(odd) { grid-column: span 2; }
+  @media (min-width: 40rem) {
+    .metrics { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+    .metrics > li:last-child:nth-child(odd) { grid-column: auto; }
+  }
+</style>

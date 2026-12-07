@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+screenshots/
+lighthouse/
+*.log
+.DS_Store
+.impeccable/*
+!.impeccable/config.json
+
+# Private notes, kept on this computer only
+TODO.md
+PLAN.md

@@ -1,0 +1,113 @@
+---
+import Icon from './Icon.astro';
+import ContactForm from './ContactForm.astro';
+import { showTodos } from '@/lib/flags';
+import { t, type Locale } from '@/i18n/config';
+import profile from '@/content/profile.json';
+
+interface Props {
+  locale: Locale;
+  contact: { title: string; body: string };
+}
+const { locale, contact } = Astro.props;
+const ui = t(locale);
+// The title's last sentence gets the gradient, e.g. "Have a project in mind? " + "Let's talk."
+const split = contact.title.match(/^(.*[.?!]\s+)([^.?!]+[.?!]?)$/);
+const [titleLead, titleEnd] = split ? [split[1], split[2]] : [contact.title, ''];
+
+const channels = [
+  { icon: 'whatsapp', label: ui.contact.whatsapp, value: profile.whatsappDisplay, href: `https://wa.me/${profile.whatsapp.replace(/\D/g, '')}`, external: true },
+  { icon: 'phone', label: ui.contact.phone, value: profile.phoneDisplay, href: `tel:${profile.phone}`, external: false },
+  { icon: 'github', label: ui.contact.github, value: profile.github.replace(/^https?:\/\/(www\.)?/, ''), href: profile.github, external: true },
+  { icon: 'linkedin', label: ui.contact.linkedin, value: profile.linkedin.replace(/^https?:\/\/(www\.)?/, ''), href: profile.linkedin, external: true },
+] as const;
+---
+
+<section id="contact" class="contact relative overflow-hidden py-16 lg:py-24" aria-labelledby="contact-title">
+  <span class="contact-glow" aria-hidden="true"></span>
+  <div class="container-x relative">
+    <header class="grid gap-6 pt-2 md:grid-cols-12 md:gap-8">
+      <h2 id="contact-title" class="max-w-[16ch] text-h2 md:col-span-7">{titleLead}{titleEnd && <span class="text-grad">{titleEnd}</span>}</h2>
+      <p class="max-w-[46ch] text-lead text-ink-2 md:col-span-5 md:pt-3">{contact.body}</p>
+    </header>
+
+    <div class="mt-14 grid gap-14 md:grid-cols-12 md:gap-8">
+      <div class="md:col-span-6 lg:col-span-6">
+        <p class="eyebrow">{ui.contact.email_label}</p>
+        <a href={`mailto:${profile.email}`} class="email-link mt-2 inline-block font-display text-[clamp(1.3rem,0.95rem+1.5vw,2rem)] leading-tight [overflow-wrap:anywhere] no-underline" dir="ltr">
+          {profile.email}
+        </a>
+
+        <ul class="mt-10 border-t border-rule">
+          {
+            channels.map((c) =>
+              c.href ? (
+                <li class="border-b border-rule">
+                  <a
+                    href={c.href}
+                    class="group flex min-h-14 items-center justify-between gap-4 py-3 no-underline"
+                    {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  >
+                    <span class="flex items-center gap-3">
+                      <Icon name={c.icon} size={20} class="text-accent-ink" />
+                      <span>{c.label}</span>
+                    </span>
+                    <span class="flex items-center gap-2 text-ink-2 group-hover:text-ink" dir="ltr">
+                      {c.value}
+                      <Icon name="arrow-up-right" size={16} />
+                    </span>
+                  </a>
+                </li>
+              ) : (
+                showTodos && (
+                  <li class="flex min-h-14 items-center justify-between gap-4 border-b border-rule py-3 text-ink-2">
+                    <span class="flex items-center gap-3">
+                      <Icon name={c.icon} size={20} />
+                      {c.label}
+                    </span>
+                    <span class="todo-mark">{ui.todo}: URL</span>
+                  </li>
+                )
+              ),
+            )
+          }
+        </ul>
+
+        <a href={profile.cv} download class="btn btn-ghost mt-10">
+          <Icon name="download" />
+          {ui.contact.cv}
+        </a>
+      </div>
+
+      <div class="card p-6 md:col-span-6 lg:col-span-5 lg:col-start-8 lg:p-8">
+        <ContactForm locale={locale} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    background: linear-gradient(180deg, var(--paper), var(--paper-2));
+    border-top: 1px solid var(--rule);
+  }
+  /* Two soft lights behind the section: teal at the start, blue at the end. */
+  .contact-glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(40rem 26rem at 8% 10%, color-mix(in oklab, var(--accent) 14%, transparent), transparent 70%),
+      radial-gradient(40rem 30rem at 95% 85%, color-mix(in oklab, var(--accent-2) 16%, transparent), transparent 70%);
+    pointer-events: none;
+  }
+  .email-link {
+    background-image: linear-gradient(90deg, var(--accent), var(--accent-2));
+    background-size: 100% 2px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: color 160ms var(--ease-out-soft);
+  }
+  .email-link:hover {
+    color: var(--accent-ink);
+  }
+</style>

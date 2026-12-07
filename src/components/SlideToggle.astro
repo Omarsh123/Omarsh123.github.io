@@ -1,0 +1,37 @@
+---
+/**
+ * Pause / play button for a ProjectCover slideshow. It is a separate component so a card can
+ * place it next to its link instead of inside it (no button inside an <a>).
+ * Hidden until the slideshow script runs, and never shown under prefers-reduced-motion.
+ */
+import Icon from './Icon.astro';
+import { t, type Locale } from '@/i18n/config';
+
+interface Props { locale: Locale; controls: string; class?: string }
+const { locale, controls, class: cls = '' } = Astro.props;
+const ui = t(locale).work.slides;
+---
+
+<button
+  type="button"
+  hidden
+  data-slideshow-toggle
+  aria-controls={controls}
+  aria-label={ui.pause}
+  data-label-pause={ui.pause}
+  data-label-play={ui.play}
+  class={`slide-toggle inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-ink/80 text-paper backdrop-blur-sm transition-colors hover:bg-ink ${cls}`}
+>
+  <Icon name="pause" size={18} class="icon-pause" />
+  <Icon name="play" size={16} class="icon-play" />
+</button>
+
+<style>
+  .slide-toggle[hidden] { display: none; }
+  .slide-toggle :global(.icon-play) { display: none; }
+  .slide-toggle[data-paused] :global(.icon-play) { display: block; }
+  .slide-toggle[data-paused] :global(.icon-pause) { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .slide-toggle { display: none !important; }
+  }
+</style>

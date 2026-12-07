@@ -1,0 +1,194 @@
+---
+import Icon from './Icon.astro';
+import { locales, localePath, otherLocales, stripLocale, t, type Locale } from '@/i18n/config';
+import { getSite } from '@/lib/content';
+
+interface Props { locale: Locale; altPath?: string }
+const { locale, altPath } = Astro.props;
+const ui = t(locale);
+const site = await getSite(locale);
+const neutral = altPath ?? stripLocale(Astro.url.pathname);
+const home = localePath(locale, '/');
+
+const links = [
+  { id: 'work', label: ui.nav.work },
+  { id: 'about', label: ui.nav.about },
+  { id: 'experience', label: ui.nav.experience },
+  { id: 'skills', label: ui.nav.skills },
+  { id: 'contact', label: ui.nav.contact },
+];
+// Empty while the site has one language; the switcher appears again when a locale is added.
+const others = otherLocales(locale);
+---
+
+<header id="top" data-site-header class="site-header sticky top-0 z-40 border-b border-transparent bg-paper data-scrolled:border-rule data-scrolled:bg-paper/85 data-scrolled:backdrop-blur-md">
+  <div class="container-x flex h-[4.25rem] items-center justify-between gap-6">
+    <a href={home} class="group flex items-baseline gap-2 no-underline" aria-label={ui.nav.home}>
+      <span class="font-display text-[1.4rem] leading-none tracking-tight">{site.name}</span>
+      <span class="h-1.5 w-1.5 translate-y-[-0.15rem] rounded-full bg-accent transition-transform duration-200 group-hover:scale-150" aria-hidden="true"></span>
+    </a>
+
+    <nav aria-label={ui.nav.label} class="hidden md:block">
+      <ul class="flex items-center gap-1 text-[0.95rem]">
+        {links.map((l) => (
+          <li>
+            <a href={`${home}#${l.id}`} data-nav={l.id} class="link-nav inline-flex h-11 items-center px-3.5">
+              <span>{l.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-1">
+      <p class="status me-4 hidden items-center gap-2.5 text-label text-ink-2 xl:flex">
+        <span class="status-dot" aria-hidden="true"></span>
+        {ui.nav.status}
+      </p>
+
+      {others.map((l) => (
+        <a
+          href={localePath(l, neutral)}
+          hreflang={locales[l].htmlLang}
+          lang={locales[l].htmlLang}
+          class="inline-flex h-11 min-w-11 items-center justify-center px-3 text-[0.95rem] no-underline hover:text-accent-ink"
+          title={t(l).lang.switchTo}
+        >
+          {locales[l].label}
+        </a>
+      ))}
+
+
+      <details class="nav-menu md:hidden" data-nav-menu>
+        <summary class="inline-flex h-11 w-11 cursor-pointer list-none items-center justify-center" aria-label={ui.nav.menu}>
+          <Icon name="menu" size={22} class="icon-open" />
+          <Icon name="close" size={22} class="icon-close" />
+        </summary>
+        <div class="menu-panel absolute inset-x-0 top-full border-b border-rule bg-paper">
+          <nav aria-label={ui.nav.label} class="container-x py-4">
+            <ul class="divide-y divide-rule">
+              {links.map((l) => (
+                <li>
+                  <a href={`${home}#${l.id}`} class="flex items-center justify-between py-4 font-display text-h4 no-underline hover:text-accent-ink">
+                    {l.label}
+                    <Icon name="arrow" size={18} class="flip-rtl text-ink-2" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p class="mt-4 flex items-center gap-2.5 pb-2 text-label text-ink-2">
+              <span class="status-dot" aria-hidden="true"></span>
+              {ui.nav.status}
+            </p>
+          </nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  if (header) {
+    // Rule and solid backdrop only once the page has scrolled.
+    const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Close the mobile menu after picking a link, or with Escape.
+    const menu = header.querySelector<HTMLDetailsElement>('[data-nav-menu]');
+    menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (menu.open = false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu?.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+
+    // Mark the nav link of the section in view.
+    const navLinks = [...header.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
+    const sections = navLinks
+      .map((a) => document.getElementById(a.dataset.nav!))
+      .filter((s): s is HTMLElement => !!s);
+    if (sections.length && 'IntersectionObserver' in window) {
+      // Track which sections cross the middle band; none (e.g. back at the top) clears the mark.
+      const inBand = new Set<string>();
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) inBand.add(entry.target.id);
+            else inBand.delete(entry.target.id);
+          }
+          const current = sections.map((s) => s.id).filter((id) => inBand.has(id)).pop();
+          for (const a of navLinks) {
+            if (a.dataset.nav === current) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
+          }
+        },
+        { rootMargin: '-45% 0px -50% 0px' },
+      );
+      sections.forEach((s) => io.observe(s));
+    }
+  }
+</script>
+
+<style>
+  .site-header {
+    transition: border-color 200ms var(--ease-out-soft), background-color 200ms var(--ease-out-soft);
+  }
+
+  .link-nav {
+    position: relative;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color 160ms var(--ease-out-soft);
+  }
+  .link-nav span {
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-size: 0 1px;
+    background-repeat: no-repeat;
+    background-position: 100% 100%;
+    padding-bottom: 2px;
+    transition: background-size 220ms var(--ease-out-soft);
+  }
+  .link-nav:hover,
+  .link-nav[aria-current] {
+    color: var(--ink);
+  }
+  .link-nav:hover span,
+  .link-nav[aria-current] span {
+    background-size: 100% 1px;
+    background-position: 0 100%;
+  }
+
+  .status-dot {
+    position: relative;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .status-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--accent);
+      will-change: transform, opacity;
+      animation: status-ping 2.4s cubic-bezier(0, 0, 0.2, 1) 2s infinite backwards;
+    }
+  }
+  @keyframes status-ping {
+    0% { transform: scale(1); opacity: 0.55; }
+    70%, 100% { transform: scale(2.6); opacity: 0; }
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  .nav-menu :global(.icon-close) { display: none; }
+  .nav-menu[open] :global(.icon-close) { display: block; }
+  .nav-menu[open] :global(.icon-open) { display: none; }
+  .nav-menu[open] .menu-panel {
+    box-shadow: 0 24px 40px -24px rgb(var(--shadow) / 0.35);
+  }
+</style>

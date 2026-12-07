@@ -1,0 +1,127 @@
+---
+import { showTodos } from '@/lib/flags';
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/fraunces/opsz-italic.css';
+import '@fontsource/ibm-plex-sans-arabic/400.css';
+import '@fontsource/ibm-plex-sans-arabic/500.css';
+import '@fontsource/ibm-plex-sans-arabic/600.css';
+import '@/styles/global.css';
+
+import frauncesLatin from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
+import frauncesItalic from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-italic.woff2?url';
+import plexLatin from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-400-normal.woff2?url';
+
+import SiteHeader from '@/components/SiteHeader.astro';
+import SiteFooter from '@/components/SiteFooter.astro';
+import { locales, localeList, localePath, otherLocales, stripLocale, t, type Locale } from '@/i18n/config';
+import { getSite } from '@/lib/content';
+import profile from '@/content/profile.json';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  /** Path of an image in /public used for Open Graph. */
+  ogImage?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  /** Locale-neutral path used for hreflang and the language switcher (default: this page). */
+  altPath?: string;
+}
+
+const { locale, title, description, ogImage = '/og.png', type = 'website', noindex = false, altPath } = Astro.props;
+const site = await getSite(locale);
+const ui = t(locale);
+const meta = locales[locale];
+
+const pageTitle = title ? `${title} · ${site.name}` : site.meta.title;
+const pageDescription = description ?? site.meta.description;
+const neutralPath = altPath ?? stripLocale(Astro.url.pathname);
+const canonical = new URL(localePath(locale, neutralPath), Astro.site);
+const ogUrl = new URL(ogImage, Astro.site);
+
+const sameAs = [profile.github, profile.linkedin].filter(Boolean);
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: new URL(localePath(locale, '/'), Astro.site).href,
+  image: ogUrl.href,
+  jobTitle: site.meta.jobTitle,
+  description: site.meta.description,
+  email: `mailto:${profile.email}`,
+  telephone: profile.phone,
+  address: { '@type': 'PostalAddress', addressCountry: profile.countryCode },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: profile.university, url: profile.universityUrl },
+  knowsLanguage: profile.languages,
+  knowsAbout: ['Web development', 'Cybersecurity', 'Machine learning', 'Financial software', 'Dental practice software'],
+  ...(sameAs.length ? { sameAs } : {}),
+};
+---
+
+<!doctype html>
+<html lang={meta.htmlLang} dir={meta.dir} class={showTodos ? undefined : 'hide-todos'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonical.href} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {
+      localeList.map((l) => (
+        <link rel="alternate" hreflang={locales[l].htmlLang} href={new URL(localePath(l, neutralPath), Astro.site).href} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={new URL(localePath('en', neutralPath), Astro.site).href} />
+
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f4f7fa" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={ogUrl.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.meta.title} />
+    <meta property="og:locale" content={meta.ogLocale} />
+    {otherLocales(locale).map((l) => <meta property="og:locale:alternate" content={locales[l].ogLocale} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={plexLatin} as="font" type="font/woff2" crossorigin />
+    {/* The italic sets the accent words in the hero headline; loading it late re-wraps the headline (CLS). */}
+    <link rel="preload" href={frauncesItalic} as="font" type="font/woff2" crossorigin />
+
+    <!-- Runs before paint: marks that scripts are on (for reveal animations). -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+    <slot name="head" />
+  </head>
+  <body class="bg-paper text-ink">
+    <a
+      href="#main"
+      class="sr-only-focusable fixed start-4 top-4 z-50 bg-ink px-4 py-3 text-paper"
+    >
+      {ui.skip}
+    </a>
+    <SiteHeader locale={locale} altPath={neutralPath} />
+    <main id="main" tabindex="-1" class="outline-none">
+      <slot />
+    </main>
+    <SiteFooter locale={locale} />
+
+    <script>
+      import '@/scripts/reveal';
+    </script>
+  </body>
+</html>

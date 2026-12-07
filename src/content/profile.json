@@ -1,0 +1,20 @@
+{
+  "name": "Omar Shanaa",
+  "email": "omarshanaa553@gmail.com",
+  "whatsapp": "+905362592484",
+  "whatsappDisplay": "+90 536 259 24 84",
+  "phone": "+96176084602",
+  "phoneDisplay": "+961 76 084 602",
+  "github": "https://github.com/Omarsh123",
+  "linkedin": "https://www.linkedin.com/in/omar-shanaa-5189352aa/",
+  "cv": "/cv.pdf",
+  "countryCode": "LB",
+  "university": "Near East University",
+  "universityUrl": "https://neu.edu.tr",
+  "languages": ["ar", "en", "tr"],
+  "form": {
+    "provider": "web3forms",
+    "endpoint": "https://api.web3forms.com/submit",
+    "accessKey": "fadcbe06-6391-4f83-a3dc-b545d856b886"
+  }
+}

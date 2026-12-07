@@ -1,0 +1,42 @@
+---
+import SectionHead from './SectionHead.astro';
+import ProjectCard from './ProjectCard.astro';
+import { t, type Locale } from '@/i18n/config';
+import { groups, type Project } from '@/lib/content';
+
+interface Props { locale: Locale; projects: Project[]; title: string; intro: string }
+const { locale, projects, title, intro } = Astro.props;
+const ui = t(locale);
+const indexOf = (p: Project) => projects.indexOf(p) + 1;
+---
+
+<section id="work" class="container-x py-16 lg:py-24" aria-labelledby="work-title">
+  <SectionHead id="work-title" title={title} intro={intro} />
+
+  {
+    groups.map((group) => {
+      const items = projects.filter((p) => p.data.group === group);
+      if (!items.length) return null;
+      return (
+        <section class="mt-20 grid gap-8 lg:mt-28 lg:grid-cols-12" aria-labelledby={`group-${group}`}>
+          <div class="lg:col-span-3">
+            <div class="border-t border-rule pt-4 lg:sticky lg:top-24">
+              <h3 id={`group-${group}`} class="text-h3">{ui.work.groups[group]}</h3>
+              <p class="mt-2 max-w-[34ch] lg:max-w-[24ch] text-[0.95rem] text-ink-2">{ui.work.groupNotes[group]}</p>
+            </div>
+          </div>
+          <div class="grid gap-x-8 gap-y-16 md:grid-cols-2 lg:col-span-9">
+            {items.map((project) => (
+              <ProjectCard
+                project={project}
+                index={indexOf(project)}
+                locale={locale}
+                featured={group !== 'graduation' || items.length === 1}
+              />
+            ))}
+          </div>
+        </section>
+      );
+    })
+  }
+</section>

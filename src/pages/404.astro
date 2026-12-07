@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getLocaleFromPath, localePath, t } from '@/i18n/config';
+const locale = getLocaleFromPath(Astro.url.pathname);
+const ui = t(locale);
+---
+
+<BaseLayout locale={locale} title={ui.notFound.title} noindex altPath="/">
+  <section class="container-x py-24 lg:py-40">
+    <p class="font-display text-h1 text-accent-ink" aria-hidden="true">404</p>
+    <h1 class="mt-6 text-h2">{ui.notFound.title}</h1>
+    <p class="mt-4 text-lead text-ink-2">{ui.notFound.body}</p>
+    <a href={localePath(locale, '/')} class="btn btn-primary mt-10">{ui.notFound.home}</a>
+  </section>
+</BaseLayout>

@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "title": "Omar Shanaa — Software developer: desktop, web and point of sale",
+    "description": "Omar Shanaa is an independent software developer and interior designer in Lebanon. He builds clinic and lab management, point of sale, scheduling systems and browser kiosks, and takes on interior design projects.",
+    "jobTitle": "Independent software developer"
+  },
+  "name": "Omar Shanaa",
+  "hero": {
+    "role": "Software developer // Interior designer",
+    "portraitAlt": "Portrait of Omar Shanaa",
+    "titleLead": "Software of",
+    "titleAccent": "every kind,",
+    "titleTail": "built for daily use.",
+    "intro": "I'm Omar. I design and build software for businesses of every size, from desktop programs to web apps, and I see each one through from the first sketch to the day it's in use. I'm also an interior designer, and I take on interior projects as well as software.",
+    "ctaWork": "View work",
+    "ctaContact": "Contact",
+    "facts": [
+      { "label": "Practice", "value": "Software and interior design, Lebanon" },
+      { "label": "Education", "value": "Valedictorian, Software Engineering" },
+      { "label": "Languages", "value": "Arabic · English · Turkish" },
+      { "label": "Availability", "value": "Taking on software and interior projects", "live": true }
+    ]
+  },
+  "work": {
+    "title": "Products in real use, and the projects that taught me how.",
+    "intro": "Each one starts with the same question: what does the person at the front desk actually need on a busy Tuesday?"
+  },
+  "about": {
+    "title": "A developer with a designer's eye.",
+    "pull": "I like software that disappears into someone's working day.",
+    "paragraphs": [
+      "I studied Software Engineering at Near East University in Cyprus and graduated as valedictorian. I lived in Cyprus for years and I'm now back home in Lebanon, working independently.",
+      "Most of my work is for small businesses that bigger vendors overlook: a two-chair dental practice, a lab that tracks cases on paper, a clothing shop with one till. I sit with them, learn how their day really goes, and build the tool around that.",
+      "I also work as an interior designer and take on interior projects, not only software. Each practice shapes the other: proportion, light, and what a person sees first matter as much on a screen as in a room.",
+      "I work in Arabic, English and Turkish, so I can talk to clients and their staff in their own language."
+    ],
+    "portraitAlt": "Portrait of Omar Shanaa",
+    "facts": [
+      {
+        "label": "Education",
+        "value": "Bachelor of Software Engineering, Near East University. Valedictorian."
+      },
+      {
+        "label": "Based in",
+        "value": "Lebanon. Previously Cyprus."
+      },
+      {
+        "label": "Languages",
+        "value": "Arabic, English, Turkish"
+      },
+      {
+        "label": "Also",
+        "value": "Interior design"
+      }
+    ]
+  },
+  "experience": {
+    "title": "Where I've worked",
+    "items": [
+      {
+        "period": "Aug 2024 — present",
+        "role": "Data Entry & IT Support",
+        "org": "Zero3 Company",
+        "summary": "Keep the company's data accurate and its machines running: data entry, user support and day-to-day IT troubleshooting.",
+        "current": true
+      },
+      {
+        "period": "Jul — Sep 2024",
+        "role": "IT Support Specialist",
+        "org": "UNRWA",
+        "summary": "Supported staff with hardware, software and network issues, and helped keep office systems available for daily operations."
+      }
+    ]
+  },
+  "skills": {
+    "title": "What I bring to a project",
+    "intro": "Grouped by the problems they solve, not by logo.",
+    "groups": [
+      {
+        "name": "Web & product",
+        "blurb": "Full-stack apps and interfaces people can use without training.",
+        "items": [
+          "React",
+          "JavaScript & TypeScript",
+          "HTML & CSS",
+          "Python backends",
+          "SQLite",
+          "Astro & Tailwind",
+          "Interface and UX design"
+        ]
+      },
+      {
+        "name": "Security",
+        "blurb": "Keeping a small business's data safe without making the software harder to use.",
+        "items": [
+          "Secure handling of patient and customer data",
+          "Local-first storage and backups",
+          "Network and endpoint support",
+          "Security fundamentals from my degree"
+        ]
+      },
+      {
+        "name": "AI & ML",
+        "blurb": "Using models where they make a feature better, and running them in the browser when possible.",
+        "items": [
+          "Google MediaPipe",
+          "Real-time segmentation",
+          "Web Workers & OffscreenCanvas",
+          "AI feature integration"
+        ]
+      },
+      {
+        "name": "Fintech",
+        "blurb": "The money side of small-business software, where mistakes are expensive.",
+        "items": [
+          "Point of sale",
+          "Accounting flows",
+          "Part payments & balances",
+          "Printable invoices"
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "title": "Have a project in mind? Let's talk.",
+    "body": "Tell me about the software you need or the space you want to change. I'll tell you honestly what it would take, and what it would cost."
+  }
+}

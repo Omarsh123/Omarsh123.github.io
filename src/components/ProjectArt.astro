@@ -1,0 +1,169 @@
+---
+/**
+ * Illustrated placeholder covers, drawn with the colour tokens.
+ * TODO(images): these stand in for real screenshots. Add `cover:` to a project's frontmatter
+ * and the screenshot replaces the illustration automatically.
+ */
+interface Props {
+  art: 'clinic' | 'lab' | 'retail' | 'scheduler' | 'darkroom';
+  class?: string;
+}
+const { art, class: cls = '' } = Astro.props;
+const teethTop = Array.from({ length: 16 }, (_, i) => i);
+const treated = new Set([2, 5, 6, 11, 13, 18, 21, 27]);
+const days = Array.from({ length: 6 }, (_, i) => i);
+const slots = Array.from({ length: 4 }, (_, i) => i);
+const placed: Record<string, number> = { '0-0': 1, '0-2': 2, '1-1': 3, '2-0': 2, '2-3': 1, '3-2': 3, '4-1': 1, '4-3': 2, '5-0': 3, '1-3': 2, '3-0': 1 };
+---
+
+<svg viewBox="0 0 800 600" class={`block h-full w-full ${cls}`} aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
+  <rect width="800" height="600" fill="var(--paper-2)" />
+  {
+    art === 'clinic' && (
+      <g>
+        <rect x="70" y="70" width="660" height="460" fill="var(--paper)" stroke="var(--rule)" />
+        <path d="M70 108h660" stroke="var(--rule)" />
+        <circle cx="94" cy="89" r="5" fill="var(--rule)" /><circle cx="112" cy="89" r="5" fill="var(--rule)" /><circle cx="130" cy="89" r="5" fill="var(--rule)" />
+        <rect x="70" y="108" width="150" height="422" fill="var(--paper-2)" opacity="0.6" />
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <rect x="88" y={130 + i * 34} width={i === 1 ? 114 : 90 + (i % 3) * 8} height="12" fill={i === 1 ? 'var(--accent)' : 'var(--rule)'} />
+        ))}
+        <text x="250" y="150" font-family="var(--font-display)" font-size="26" fill="var(--ink)">Tooth chart</text>
+        {teethTop.map((i) => (
+          <rect x={250 + i * 28} y="172" width="22" height="34" rx="9" fill={treated.has(i) ? 'var(--accent)' : 'none'} stroke="var(--ink)" stroke-width="1.5" />
+        ))}
+        {teethTop.map((i) => (
+          <rect x={250 + i * 28} y="214" width="22" height="34" rx="9" fill={treated.has(i + 16) ? 'var(--accent)' : 'none'} stroke="var(--ink)" stroke-width="1.5" />
+        ))}
+        <path d="M250 284h452" stroke="var(--rule)" />
+        <text x="250" y="320" font-family="var(--font-display)" font-size="22" fill="var(--ink)">This week</text>
+        {[0, 1, 2].map((c) => (
+          <g>
+            <rect x={250 + c * 152} y="338" width="144" height="168" fill="none" stroke="var(--rule)" />
+            <rect x={250 + c * 152} y="338" width="144" height="22" fill="var(--paper-2)" />
+            <rect x={258 + c * 152} y={372 + c * 18} width="128" height="34" fill={c === 1 ? 'var(--ink)' : 'var(--paper-3)'} />
+            <rect x={258 + c * 152} y={420 + ((c + 1) % 3) * 14} width="128" height="26" fill="var(--paper-3)" />
+          </g>
+        ))}
+      </g>
+    )
+  }
+  {
+    art === 'lab' && (
+      <g>
+        {[0, 1, 2, 3].map((c) => (
+          <g>
+            <path d={`M${70 + c * 165} 90v420`} stroke="var(--rule)" />
+            <rect x={70 + c * 165} y="90" width="60" height="10" fill={c === 3 ? 'var(--accent)' : 'var(--ink)'} />
+            {Array.from({ length: 4 - (c % 3) }, (_, r) => (
+              <g>
+                <rect x={82 + c * 165} y={122 + r * 92} width="140" height="76" fill="var(--paper)" stroke="var(--rule)" />
+                <rect x={94 + c * 165} y={136 + r * 92} width={70 + ((r + c) % 3) * 16} height="9" fill="var(--ink)" opacity="0.8" />
+                <rect x={94 + c * 165} y={154 + r * 92} width="56" height="7" fill="var(--rule)" />
+                <circle cx={206 + c * 165} cy={180 + r * 92} r="6" fill={(r + c) % 4 === 0 ? 'var(--accent)' : 'var(--rule)'} />
+              </g>
+            ))}
+          </g>
+        ))}
+        <g transform="translate(600 300)">
+          <path d="M-70 -30c0-40 30-60 70-60s70 20 70 60c0 30-12 50-18 90-4 30-14 60-24 60-12 0-14-40-28-40s-16 40-28 40c-10 0-20-30-24-60-6-40-18-60-18-90Z" fill="var(--paper)" stroke="var(--accent)" stroke-width="3" />
+          <path d="M-50 -40c20-14 80-14 100 0" stroke="var(--accent)" stroke-width="2" fill="none" />
+        </g>
+      </g>
+    )
+  }
+  {
+    art === 'retail' && (
+      <g>
+        <g transform="translate(140 60)">
+          <path d="M0 0h260v440l-16 14-16-14-16 14-16-14-16 14-16-14-16 14-16-14-16 14-16-14-16 14-16-14-16 14-16-14-16 14-16-14-16 14L0 440Z" fill="var(--paper)" stroke="var(--rule)" />
+          <text x="130" y="52" text-anchor="middle" font-family="var(--font-display)" font-size="26" fill="var(--ink)">Cotton Heaven</text>
+          <path d="M24 74h212" stroke="var(--rule)" stroke-dasharray="4 4" />
+          {[0, 1, 2, 3, 4].map((i) => (
+            <g>
+              <rect x="24" y={98 + i * 34} width={90 + (i % 3) * 22} height="9" fill="var(--ink)" opacity="0.75" />
+              <rect x={196 - (i % 2) * 8} y={98 + i * 34} width={40 + (i % 2) * 8} height="9" fill="var(--ink)" opacity="0.75" />
+            </g>
+          ))}
+          <path d="M24 280h212" stroke="var(--ink)" />
+          <rect x="24" y="298" width="70" height="14" fill="var(--ink)" />
+          <rect x="166" y="298" width="70" height="14" fill="var(--accent)" />
+          {Array.from({ length: 34 }, (_, i) => (
+            <rect x={30 + i * 6} y="346" width={i % 3 === 0 ? 3 : 1.5} height="56" fill="var(--ink)" />
+          ))}
+        </g>
+        <g transform="translate(560 170)" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M0 0a18 18 0 1 1 18 18v20" />
+          <path d="M18 38 -110 120h256Z" />
+          <path d="M-96 120v150h228V120" stroke="var(--accent)" />
+          <path d="M-96 170h228" stroke="var(--accent)" opacity="0.5" />
+        </g>
+      </g>
+    )
+  }
+  {
+    art === 'scheduler' && (
+      <g>
+        <rect x="80" y="80" width="640" height="440" fill="var(--paper)" stroke="var(--rule)" />
+        {days.map((d) => (
+          <g>
+            <rect x={140 + d * 96} y="100" width="80" height="12" fill="var(--ink)" opacity="0.7" />
+            {slots.map((s) => {
+              const k = placed[`${d}-${s}`];
+              return (
+                <rect
+                  x={136 + d * 96}
+                  y={132 + s * 94}
+                  width="88"
+                  height="80"
+                  fill={k === 1 ? 'var(--accent)' : k === 2 ? 'var(--ink)' : k === 3 ? 'var(--paper-3)' : 'none'}
+                  stroke="var(--rule)"
+                  opacity={k === 2 ? 0.85 : 1}
+                />
+              );
+            })}
+          </g>
+        ))}
+        {slots.map((s) => (
+          <rect x="96" y={164 + s * 94} width="24" height="10" fill="var(--rule)" />
+        ))}
+        <g stroke="var(--ink)" stroke-width="1.5" fill="var(--paper)">
+          <path d="M180 172 372 266 468 454 660 172" fill="none" stroke-dasharray="5 5" />
+          <circle cx="180" cy="172" r="9" /><circle cx="372" cy="266" r="9" /><circle cx="468" cy="454" r="9" /><circle cx="660" cy="172" r="9" />
+        </g>
+      </g>
+    )
+  }
+  {
+    art === 'darkroom' && (
+      <g>
+        <rect width="800" height="600" fill="#191612" />
+        {Array.from({ length: 20 }, (_, i) => (
+          <g fill="#2c2721">
+            <rect x={16 + i * 40} y="18" width="22" height="16" rx="2" />
+            <rect x={16 + i * 40} y="566" width="22" height="16" rx="2" />
+          </g>
+        ))}
+        <defs>
+          <clipPath id="dr-head">
+            <path d="M400 130c62 0 104 46 104 112 0 44-16 74-34 96-10 12-12 24-8 36l10 30c58 16 118 44 136 96H192c18-52 78-80 136-96l10-30c4-12 2-24-8-36-18-22-34-52-34-96 0-66 42-112 104-112Z" />
+          </clipPath>
+          <linearGradient id="dr-sky" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#f3d9b9" />
+            <stop offset="1" stop-color="#c46a43" />
+          </linearGradient>
+        </defs>
+        <rect x="150" y="60" width="500" height="480" fill="#efe6d6" />
+        <g clip-path="url(#dr-head)">
+          <rect x="150" y="60" width="500" height="480" fill="url(#dr-sky)" />
+          <circle cx="430" cy="230" r="44" fill="#fff5e6" opacity="0.9" />
+          <path d="M150 420 260 300l70 70 90-120 110 130 60-60 60 100v100H150Z" fill="#6d3a24" opacity="0.8" />
+          {Array.from({ length: 11 }, (_, i) => (
+            <path d={`M${172 + i * 44} ${540 - (110 + (i % 4) * 30)}l-28 ${110 + (i % 4) * 30}h56Z`} fill="#2a1a12" />
+          ))}
+        </g>
+        <rect x="150" y="60" width="500" height="480" fill="none" stroke="#3a332b" />
+      </g>
+    )
+  }
+</svg>

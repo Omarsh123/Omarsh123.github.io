@@ -1,0 +1,246 @@
+---
+/**
+ * A project's cover: the real screenshot when there is one, otherwise the illustrated art.
+ * With `frames` (the gallery), the cover becomes a crossfade slideshow of the real app:
+ * - the cover is frame one and the only frame without JS or under prefers-reduced-motion;
+ * - it plays only while at least half of it is on screen, and never in a hidden tab;
+ * - it holds while a mouse rests on it or the card link has keyboard focus;
+ * - a pause button (SlideToggle) stops it; pass `controls` to render that button here, or render
+ *   it yourself next to a link (see ProjectCard).
+ * The extra frames repeat the case study gallery, so they carry empty alt text, and they are not
+ * requested until the slideshow is about to show them (data-src), so they cost nothing on load.
+ */
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import ProjectArt from './ProjectArt.astro';
+import SlideToggle from './SlideToggle.astro';
+import { showTodos } from '@/lib/flags';
+import { t, type Locale } from '@/i18n/config';
+
+interface Props {
+  locale: Locale;
+  cover?: ImageMetadata;
+  alt?: string;
+  art: 'clinic' | 'lab' | 'retail' | 'scheduler' | 'darkroom';
+  /** More screenshots to cycle through after the cover. */
+  frames?: { src: ImageMetadata }[];
+  /** Needed when there are frames: ties the pause button to the slideshow. */
+  id?: string;
+  /** Render the pause button inside the cover. Leave off when the cover sits inside a link. */
+  controls?: boolean;
+  sizes?: string;
+  /** Load eagerly (above the fold). */
+  priority?: boolean;
+  ratio?: string;
+  class?: string;
+}
+const {
+  locale, cover, alt = '', art, frames = [], id, controls = false,
+  sizes = '(min-width: 1024px) 50vw, 100vw', priority = false, ratio = '4 / 3', class: cls = '',
+} = Astro.props;
+const ui = t(locale);
+const slides = cover ? [cover, ...frames.map((f) => f.src)] : [];
+const isShow = slides.length > 1 && !!id;
+const widths = [480, 800, 1200, 1600];
+const extra = isShow ? await Promise.all(slides.slice(1).map((src) => getImage({ src, widths, sizes }))) : [];
+const blank = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+---
+
+<div
+  id={isShow ? id : undefined}
+  data-slideshow={isShow ? '' : undefined}
+  class={`cover relative overflow-hidden bg-paper-2 ${cls}`}
+  style={`aspect-ratio: ${ratio}`}
+>
+  {
+    cover ? (
+      <>
+        <Image
+          src={cover}
+          alt={alt}
+          widths={widths}
+          sizes={sizes}
+          loading={priority ? 'eager' : 'lazy'}
+          fetchpriority={priority ? 'high' : 'auto'}
+          data-slide
+          data-active
+          class="cover-media slide h-full w-full object-cover object-top"
+        />
+        {extra.map((img) => (
+          <img
+            src={blank}
+            data-src={img.src}
+            data-srcset={img.srcSet.attribute}
+            sizes={sizes}
+            width={img.attributes.width}
+            height={img.attributes.height}
+            alt=""
+            decoding="async"
+            data-slide
+            class="cover-media slide absolute inset-0 h-full w-full object-cover object-top"
+          />
+        ))}
+      </>
+    ) : (
+      <>
+        <ProjectArt art={art} class="cover-media" />
+        {showTodos && (
+          <span class="todo-mark absolute bottom-3 start-3 bg-paper text-[0.75rem]" title={ui.case.todoCover}>
+            {ui.todo}: {ui.case.todoCover}
+          </span>
+        )}
+      </>
+    )
+  }
+
+  {isShow && (
+    <span class="ticks absolute bottom-3 end-3 items-center gap-1 rounded-full bg-ink/80 px-2.5 py-2 backdrop-blur-sm" aria-hidden="true">
+      {slides.map((_, i) => <span class="tick" data-tick data-active={i === 0 ? '' : undefined} />)}
+    </span>
+  )}
+  {isShow && controls && <SlideToggle locale={locale} controls={id!} class="absolute bottom-3 start-3" />}
+</div>
+
+<script>
+  const STEP = 4200;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLElement>('[data-slideshow]').forEach((show, n) => {
+    const slides = [...show.querySelectorAll<HTMLElement>('[data-slide]')];
+    const ticks = [...show.querySelectorAll<HTMLElement>('[data-tick]')];
+    const toggle = document.querySelector<HTMLButtonElement>(`[data-slideshow-toggle][aria-controls="${show.id}"]`);
+    let current = 0;
+    let timer = 0;
+    let inView = false;
+    let paused = false;
+    let first = true;
+    // Held while a mouse rests on the cover (not on the pause button) or the card link has focus.
+    let held = false;
+
+    // Request a frame's real image (it starts as a blank placeholder).
+    const prime = (k: number) => {
+      const img = slides[k] as HTMLImageElement;
+      if (!img.dataset.src) return;
+      if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+      img.src = img.dataset.src;
+      delete img.dataset.src;
+      delete img.dataset.srcset;
+    };
+
+    const show_ = (next: number) => {
+      slides[current].removeAttribute('data-active');
+      ticks[current]?.removeAttribute('data-active');
+      current = next;
+      slides[current].setAttribute('data-active', '');
+      ticks[current]?.setAttribute('data-active', '');
+    };
+
+    const sync = () => {
+      window.clearTimeout(timer);
+      const ready = !reduce.matches;
+      show.toggleAttribute('data-ready', ready);
+      if (toggle) toggle.hidden = !ready;
+      if (!ready) {
+        if (current !== 0) show_(0);
+        return;
+      }
+      if (!inView || paused || held || document.hidden) return;
+      // Offset the first change per slideshow so cards on screen together don't flip in unison.
+      const wait = first ? STEP + (n % 4) * 900 : STEP;
+      first = false;
+      const next = (current + 1) % slides.length;
+      prime(next);
+      timer = window.setTimeout(() => {
+        const img = slides[next] as HTMLImageElement;
+        // Wait for the frame to decode so the crossfade never fades into a blank.
+        (img.complete ? Promise.resolve() : img.decode()).catch(() => {}).then(() => {
+          if (!inView || paused || held || document.hidden) return;
+          show_(next);
+          sync();
+        });
+      }, wait);
+    };
+
+    const link = show.closest('a');
+    const hold = () => {
+      const hovering = show.matches(':hover') && !toggle?.matches(':hover');
+      const focused = !!link && link.matches(':focus-visible');
+      held = hovering || focused;
+      sync();
+    };
+    for (const el of [show, toggle]) {
+      el?.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && hold());
+      el?.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && hold());
+    }
+    link?.addEventListener('focus', hold);
+    link?.addEventListener('blur', hold);
+
+    toggle?.addEventListener('click', () => {
+      paused = !paused;
+      toggle.toggleAttribute('data-paused', paused);
+      toggle.setAttribute('aria-label', (paused ? toggle.dataset.labelPlay : toggle.dataset.labelPause) ?? '');
+      sync();
+    });
+
+    new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        sync();
+      },
+      { threshold: 0.5 },
+    ).observe(show);
+    document.addEventListener('visibilitychange', sync);
+    reduce.addEventListener('change', sync);
+    sync();
+  });
+</script>
+
+<style>
+  /* Rounded frame with a hairline that turns teal and glows when its card is hovered. */
+  .cover {
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-card);
+    isolation: isolate;
+    transition: border-color 260ms var(--ease-out-soft), box-shadow 260ms var(--ease-out-soft), transform 260ms var(--ease-out-soft);
+  }
+  :global(.group:hover) .cover,
+  :global(.group:focus-visible) .cover {
+    border-color: color-mix(in oklab, var(--accent) 60%, var(--rule));
+    box-shadow: 0 30px 60px -30px color-mix(in oklab, var(--accent) 50%, transparent), 0 0 0 1px color-mix(in oklab, var(--accent) 25%, transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.group:hover) .cover { transform: translateY(-4px); }
+  }
+  .cover :global(.cover-media) {
+    transition: transform 900ms var(--ease-out-soft);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.group:hover) .cover :global(.cover-media),
+    :global(.group:focus-visible) .cover :global(.cover-media) {
+      transform: scale(1.03);
+    }
+  }
+
+  .cover :global(.slide) {
+    opacity: 0;
+    transition: opacity 1200ms var(--ease-out-soft), transform 900ms var(--ease-out-soft);
+  }
+  .cover :global(.slide[data-active]) {
+    opacity: 1;
+  }
+
+  .ticks { display: none; }
+  .cover[data-ready] .ticks { display: flex; }
+  .tick {
+    width: 0.75rem;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--paper);
+    opacity: 0.4;
+    transition: opacity 400ms var(--ease-out-soft), width 400ms var(--ease-out-soft);
+  }
+  .tick[data-active] {
+    width: 1.375rem;
+    opacity: 1;
+  }
+</style>

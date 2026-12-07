@@ -1,0 +1,36 @@
+{
+  "name": "omar-shanaa-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check",
+    "assets": "node scripts/generate-assets.mjs",
+    "cv": "node scripts/build-cv.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "qa": "node scripts/screenshots.mjs",
+    "lighthouse": "bash scripts/lighthouse.sh"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^6.4.8",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2",
+    "vite": "^7.3.8"
+  }
+}

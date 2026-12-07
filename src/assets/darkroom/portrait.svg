@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <defs>
+    <radialGradient id="bg" cx="0.55" cy="0.35" r="0.85">
+      <stop offset="0" stop-color="#f6f1e7"/>
+      <stop offset="0.7" stop-color="#e6dccb"/>
+      <stop offset="1" stop-color="#cfc2ac"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#0f0d0b"/>
+      <stop offset="0.6" stop-color="#1f1a16"/>
+      <stop offset="1" stop-color="#3a312a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <!-- Head and shoulders in three-quarter profile -->
+  <path fill="url(#skin)" d="M430 170c-92 0-160 66-168 160-4 46 6 82 18 112l-26 52c-6 12 0 22 12 24l26 4-6 34c-2 14 6 24 20 26l18 2-4 28c-2 18 12 32 30 32 26 0 58-6 82-14l10 54c-150 26-262 86-302 168-12 26-18 52-20 78-2 22 14 40 36 40h580c22 0 38-18 36-40-6-90-60-170-170-214-26-10-54-18-82-24l-8-62c58-34 96-98 102-176 10-142-72-284-184-284z"/>
+  <!-- Rim light along the back of the head -->
+  <path fill="none" stroke="#5a4c40" stroke-width="5" opacity="0.6" d="M560 226c50 52 72 130 64 208-6 70-36 124-84 158"/>
+</svg>

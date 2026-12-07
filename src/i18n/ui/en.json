@@ -1,0 +1,111 @@
+{
+  "skip": "Skip to content",
+  "nav": {
+    "label": "Main",
+    "work": "Work",
+    "about": "About",
+    "experience": "Experience",
+    "skills": "Skills",
+    "contact": "Contact",
+    "menu": "Menu",
+    "cta": "Let's talk",
+    "status": "Taking on new projects",
+    "close": "Close menu",
+    "home": "Omar Shanaa, home"
+  },
+  "lang": {
+    "switchTo": "Read this page in English",
+    "label": "Language"
+  },
+  "work": {
+    "eyebrow": "Selected work",
+    "readCase": "Read the case study",
+    "untitled": "Lab product, name to come",
+    "allWork": "All work",
+    "slides": {
+      "pause": "Pause the screenshots",
+      "play": "Play the screenshots"
+    },
+    "groups": {
+      "dental": "Dental software",
+      "retail": "Retail software",
+      "graduation": "Graduation projects"
+    },
+    "groupNotes": {
+      "dental": "Commercial products for clinics and labs.",
+      "retail": "Commercial product for small shops.",
+      "graduation": "Built at Near East University."
+    }
+  },
+  "case": {
+    "back": "Back to all work",
+    "role": "Role",
+    "year": "Year",
+    "status": "Status",
+    "stack": "Stack",
+    "platform": "Platform",
+    "price": "Price",
+    "links": "Links",
+    "outcome": "Outcome",
+    "metrics": "In numbers",
+    "next": "Next project",
+    "previous": "Previous project",
+    "demoTitle": "Try the darkroom",
+    "trialTag": "{n}-day free trial",
+    "trialTitle": "Try it free for {n} days",
+    "trialBody": "Open the demo in your browser and try every feature with sample data. If it fits, I'll set up the full version for you.",
+    "trialBodyAsk": "Ask me for the demo and try every feature with sample data. If it fits, I'll set up the full version for you.",
+    "trialBodyBoth": "Try it now in your browser with sample data, nothing to install. Or install the {n}-day demo on Windows and try it on your own computer.",
+    "trialBodyDownload": "Download the {n}-day demo for Windows and try every feature. If it fits, I'll set up the full version for you.",
+    "trialDownload": "Download the demo (Windows)",
+    "trialWindowsNote": "Windows may say it protected your PC, because the program isn't signed yet. Click More info, then Run anyway.",
+    "trialCta": "Try the live demo",
+    "trialAsk": "Ask for the free trial",
+    "trialMeta": "Free trial",
+    "trialDays": "{n} days",
+    "todoCover": "Placeholder artwork. Real screenshot coming."
+  },
+  "darkroom": {
+    "caption": "A miniature of the kiosk, running on CSS blend modes. Pick a mode, add effects, and drag the divider to compare the plain portrait with the double exposure.",
+    "mode": "Blend mode",
+    "effects": "Effects",
+    "grain": "Film grain",
+    "sepia": "Sepia",
+    "leak": "Light leak",
+    "vignette": "Vignette",
+    "before": "Portrait",
+    "after": "Exposure",
+    "compare": "Compare portrait and double exposure",
+    "portraitAlt": "Illustrated portrait silhouette on a pale background",
+    "sceneAlt": "Illustrated pine forest and mountains under a low moon"
+  },
+  "contact": {
+    "name": "Your name",
+    "email": "Your email",
+    "message": "What are you working on?",
+    "send": "Send message",
+    "sending": "Sending…",
+    "sent": "Thanks, your message is on its way. I'll get back to you soon.",
+    "error": "Something went wrong. Please email me directly instead.",
+    "fallbackNote": "This opens your email app with the message filled in.",
+    "required": "Required",
+    "email_label": "Email",
+    "whatsapp": "WhatsApp",
+    "phone": "Phone (calls)",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "cv": "Download CV (PDF)",
+    "formTitle": "Or send a note"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "built": "Built with Astro and Tailwind CSS. No trackers.",
+    "top": "Back to top"
+  },
+  "notFound": {
+    "title": "This page isn't here",
+    "body": "The link may be old, or the page has moved.",
+    "home": "Go to the homepage"
+  },
+  "todo": "TODO"
+}

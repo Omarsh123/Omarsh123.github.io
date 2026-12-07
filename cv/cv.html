@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- Source of public/cv.pdf. Edit this file, then run: npm run cv -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Omar Shanaa — CV</title>
+<style>
+  @page { size: Letter; margin: 0.45in 0.6in; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Calibri, Carlito, 'Segoe UI', sans-serif; font-size: 10.5pt; line-height: 1.38; color: #000; }
+  a { color: inherit; text-decoration: none; }
+  h1 { text-align: center; font-size: 22pt; letter-spacing: .03em; line-height: 1.1; }
+  .contact { text-align: center; font-size: 10pt; margin-top: 4pt; }
+  .contact + .contact { margin-top: 1pt; }
+  .contact span { white-space: nowrap; display: inline-block; }
+  .contact span + span::before { content: '|'; margin: 0 7pt; color: #555; }
+  h2 { font-size: 11.5pt; letter-spacing: .04em; text-transform: uppercase; border-bottom: 1.2pt solid #000; margin: 14pt 0 6pt; padding-bottom: 2pt; }
+  .item + .item { margin-top: 8pt; }
+  .row { display: flex; justify-content: space-between; gap: 12pt; font-weight: bold; break-inside: avoid; }
+  .row span:last-child { font-weight: normal; white-space: nowrap; color: #333; }
+  ul { margin: 2pt 0 0 17pt; }
+  li + li { margin-top: 2pt; }
+  .skills p + p { margin-top: 3pt; }
+  .langs { display: flex; gap: 26pt; }
+  .item { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<h1>OMAR SHANAA</h1>
+<p class="contact">
+  <span>Saida, South Governorate, Lebanon</span>
+  <span>+90 536 259 24 84</span>
+  <span><a href="mailto:omarshanaa553@gmail.com">omarshanaa553@gmail.com</a></span>
+</p>
+<p class="contact">
+  <span><a href="https://www.linkedin.com/in/omar-shanaa-5189352aa/">linkedin.com/in/omar-shanaa-5189352aa</a></span>
+  <span><a href="https://github.com/Omarsh123">github.com/Omarsh123</a></span>
+</p>
+
+<h2>Profile</h2>
+<p>Software Engineering graduate from Near East University (Class of 2026, Valedictorian) with a strong interest in
+cybersecurity and software development. Built three commercial Windows products for small businesses, with IT support
+and networking experience at UNRWA and Zero3 Company. Quick to learn, reliable, and focused on software that solves real problems.</p>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Programming:</b> Python, JavaScript, TypeScript, C++, SQL, HTML/CSS</p>
+  <p><b>Frameworks &amp; Libraries:</b> Flask, Node.js, Express, React, Electron, Tailwind CSS, MediaPipe</p>
+  <p><b>Databases &amp; Tools:</b> SQLite, SQLAlchemy, Prisma, Git, GitHub, Microsoft Office</p>
+  <p><b>Languages:</b> Arabic (native), English (fluent), Turkish (limited working)</p>
+  <p><b>Soft Skills:</b> Problem solving, communication, teamwork, time management, fast learner</p>
+</div>
+
+<h2>Experience</h2>
+<div class="item">
+  <p class="row"><span>Zero3 Company — Data Entry &amp; IT Support</span><span>Aug 2024 – Present</span></p>
+  <ul>
+    <li>Manage and update company records and data, keeping everything accurate and well organized.</li>
+    <li>Provide day-to-day IT support for software, hardware and system issues, and handle customer technical inquiries.</li>
+  </ul>
+</div>
+<div class="item">
+  <p class="row"><span>UNRWA — Information Technology Support Specialist</span><span>Jul 2024 – Sep 2024, Lebanon</span></p>
+  <ul>
+    <li>Provided technical support for hardware and software issues, working with the IT team to improve reliability.</li>
+    <li>Assisted with network configuration and maintenance, gaining hands-on experience with networking infrastructure.</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+<div class="item">
+  <p class="row"><span>Cotton Heaven (StoreBook Pro) — Python, Flask, SQLite</span><span>Commercial, sold to shops</span></p>
+  <ul>
+    <li>Point of sale for clothing shops: barcode sales, two currencies, invoices, returns and stock, in English and Arabic.</li>
+  </ul>
+</div>
+<div class="item">
+  <p class="row"><span>Smile Time — Python, Flask, SQLite</span><span>Commercial, sold to clinics</span></p>
+  <ul>
+    <li>Offline dental clinic management: patient files, tooth chart, payments, calendars, WhatsApp reminders, Drive backup.</li>
+  </ul>
+</div>
+<div class="item">
+  <p class="row"><span>Dental Lab Management — Electron, React, TypeScript, Prisma, SQLite</span><span>Commercial</span></p>
+  <ul>
+    <li>Tracks dental lab cases from received to delivered, with balances per doctor and seven PDF and Excel reports.</li>
+  </ul>
+</div>
+<div class="item">
+  <p class="row"><span>Exam Scheduler — Node.js, Express, SQLite, ExcelJS</span><span>Graduation project</span></p>
+  <ul>
+    <li>Web app that builds a university exam timetable from Excel files, assigns invigilators fairly and avoids instructor clashes.</li>
+  </ul>
+</div>
+<div class="item">
+  <p class="row"><span>Darkroom Studio (Double Exposure Generator) — JavaScript, MediaPipe</span><span>Senior project</span></p>
+  <ul>
+    <li>Browser kiosk that blends two photos into a double exposure, with no backend; visitors get the result by QR code.</li>
+  </ul>
+</div>
+
+<h2>Education</h2>
+<div class="item">
+  <p class="row"><span>Bachelor of Software Engineering — Near East University (NEU) · Valedictorian</span><span>2023 – 2026</span></p>
+</div>
+
+
+</body>
+</html>
