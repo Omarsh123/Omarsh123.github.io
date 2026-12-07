@@ -16,8 +16,7 @@ gallery:
   - { src: ../../../assets/projects/exam-scheduler-setup.png, alt: "Exam Scheduler setup screen for uploading rooms and staff spreadsheets and choosing the exam dates", caption: "Setup: upload rooms and staff from Excel, pick the exam dates." }
   - { src: ../../../assets/projects/exam-scheduler-report.png, alt: "Exam Scheduler result: a success message and a report of exams split across rooms", caption: "After a run: what was placed, and which exams were split across rooms." }
 metrics: []
-todos:
-  - "Supervisor feedback or grade"
+todos: []
 ---
 
 ## The problem
@@ -57,4 +56,4 @@ The scheduler is a greedy algorithm: it places the **largest exams first**, whil
 
 ## Outcome
 
-<mark class="todo">PLACEHOLDER: what the university or your supervisors said, how it compared with the manual process, and your grade if you want to share it.</mark>
+The project received the highest grade, AA.

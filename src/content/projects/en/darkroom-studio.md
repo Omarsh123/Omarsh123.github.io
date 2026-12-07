@@ -20,9 +20,8 @@ metrics:
   - { value: "10", label: "blend modes" }
   - { value: "7", label: "presets" }
   - { value: "0", label: "lines of server code" }
-  - { value: "[PLACEHOLDER]", label: "seconds to develop an exposure", todo: true }
-todos:
-  - "How long one exposure takes to develop on the kiosk"
+  - { value: "2–3", label: "seconds to develop an exposure" }
+todos: []
 ---
 
 ## The problem
@@ -43,10 +42,8 @@ Darkroom Studio is a browser-based photo kiosk. A visitor takes a portrait with 
 
 ## Keeping it fast
 
-Blending two full-size photos pixel by pixel is heavy work for a kiosk browser. When the visitor presses *Develop*, the blend runs in a **Web Worker** on an **OffscreenCanvas**, so the page and its controls never freeze. Photos are scaled down before segmentation, since a 4K image costs memory without giving a better mask. <mark class="todo">PLACEHOLDER: add how long one exposure takes to develop.</mark>
+Blending two full-size photos pixel by pixel is heavy work for a kiosk browser. When the visitor presses *Develop*, the blend runs in a **Web Worker** on an **OffscreenCanvas**, so the page and its controls never freeze. Photos are scaled down before segmentation, since a 4K image costs memory without giving a better mask. Developing one exposure takes about two to three seconds.
 
-## Outcome
-
-<mark class="todo">PLACEHOLDER: how it was received at the senior project showcase, how many portraits visitors made, and any feedback.</mark>
+## Try it
 
 The demo above is a small reconstruction of the idea using CSS blend modes, so you can try it without a camera. The real kiosk does the same on canvas, with the subject segmented first.
