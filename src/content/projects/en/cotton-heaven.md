@@ -21,8 +21,7 @@ metrics:
   - { value: "$250", label: "one-time price" }
   - { value: "$0", label: "monthly fees" }
   - { value: "2", label: "languages: English and Arabic" }
-todos:
-  - "A shop owner quote (with permission)"
+todos: []
 trialDays: 3
 downloadUrl: https://github.com/Omarsh123/Cotton-Heaven/releases/download/demo-v1/CottonHeaven_Demo_3Days.zip
 ---
@@ -53,4 +52,4 @@ The screenshots show a demo shop with made-up products, customers and sales.
 
 ## Outcome
 
-Cotton Heaven is a commercial product, sold to real shops. For the shops using it, the daily closing and the stock count now take minutes instead of hours. <mark class="todo">PLACEHOLDER: a quote from an owner (with permission).</mark>
+Cotton Heaven is a commercial product, sold to real shops. For the shops using it, the daily closing and the stock count now take minutes instead of hours.

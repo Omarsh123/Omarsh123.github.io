@@ -21,10 +21,7 @@ metrics:
   - { value: "$150", label: "one-time price" }
   - { value: "$0", label: "monthly fees" }
   - { value: "7", label: "built-in reports" }
-todos:
-  - "Demo website URL (demoUrl), if you make one"
-  - "The problem section: how labs worked before"
-  - "Real feedback from a lab (with permission)"
+todos: []
 trialDays: 3
 downloadUrl: "https://github.com/Omarsh123/Dental-Lab-Management/releases/download/demo-v1/DentalLabManagement-DEMO-3Days.exe"
 ---
@@ -55,4 +52,4 @@ The screenshots show a demo lab with made-up doctors and patients.
 
 ## Outcome
 
-Dental Lab Management is on sale, with a free three-day demo. <mark class="todo">PLACEHOLDER: any real feedback from a lab (with permission).</mark>
+Dental Lab Management is on sale, with a free three-day demo.

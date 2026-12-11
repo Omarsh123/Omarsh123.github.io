@@ -23,8 +23,7 @@ metrics:
   - { value: "$200", label: "one-time price" }
   - { value: "$0", label: "monthly fees" }
   - { value: "1–5", label: "dentists per clinic" }
-todos:
-  - "A client quote (only with their permission)"
+todos: []
 trialDays: 3
 downloadUrl: "https://github.com/Omarsh123/Smile-Time/releases/download/demo-v1/SmileTime_Demo_Setup.exe"
 ---
@@ -59,4 +58,4 @@ Smile Time is a Windows program that covers a clinic's whole day and runs withou
 
 ## Outcome
 
-Smile Time is a commercial product, sold directly to clinics. <mark class="todo">PLACEHOLDER: one sentence from a dentist (with permission)</mark>
+Smile Time is a commercial product, sold directly to clinics.
