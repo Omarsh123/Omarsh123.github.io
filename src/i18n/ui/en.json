@@ -99,7 +99,6 @@
   },
   "footer": {
     "rights": "All rights reserved.",
-    "built": "Built with Astro and Tailwind CSS. No trackers.",
     "top": "Back to top"
   },
   "notFound": {
