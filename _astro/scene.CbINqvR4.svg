@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#2d3a4a"/>
+      <stop offset="0.45" stop-color="#c98a5e"/>
+      <stop offset="0.7" stop-color="#f2c890"/>
+      <stop offset="1" stop-color="#f7e2bd"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f7e2bd" stop-opacity="0"/>
+      <stop offset="1" stop-color="#f7e2bd" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#sky)"/>
+  <circle cx="470" cy="420" r="86" fill="#fff1d6"/>
+  <circle cx="470" cy="420" r="140" fill="#fff1d6" opacity="0.18"/>
+  <path fill="#7b5b4c" d="M0 560 110 470l70 46 120-130 96 92 70-60 120 112 80-50 134 94v426H0z"/>
+  <rect y="520" width="800" height="120" fill="url(#mist)"/>
+  <path fill="#4a3a33" d="M0 650 90 600l80 34 110-70 100 58 90-40 110 56 90-30 130 52v340H0z"/>
+  <g fill="#1b1714">
+    <path d="M40 760l-50 240h100z"/>
+    <path d="M60 700l-64 300h128z"/>
+    <path d="M140 730l-58 270h116z"/>
+    <path d="M200 680l-70 320h140z"/>
+    <path d="M280 740l-56 260h112z"/>
+    <path d="M520 720l-62 280h124z"/>
+    <path d="M590 670l-72 330h144z"/>
+    <path d="M670 740l-58 260h116z"/>
+    <path d="M740 700l-66 300h132z"/>
+    <path d="M800 760l-50 240h100z"/>
+    <rect y="900" width="800" height="100"/>
+  </g>
+  <g fill="none" stroke="#1b1714" stroke-width="3" stroke-linecap="round">
+    <path d="M300 300q10-8 20 0q10-8 20 0"/>
+    <path d="M350 270q8-6 16 0q8-6 16 0"/>
+  </g>
+</svg>
