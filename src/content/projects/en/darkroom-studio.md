@@ -15,7 +15,6 @@ coverAlt: Darkroom Studio with a portrait and a landscape loaded as two layers a
 gallery:
   - { src: ../../../assets/projects/darkroom-studio-controls.png, alt: "Darkroom Studio controls: seven presets, opacity, contrast, sepia, grain, light leak and halation sliders, and ten blend mode buttons", caption: "Presets, film sliders and the ten blend modes." }
   - { src: ../../../assets/projects/darkroom-studio-presets.png, alt: "The same portrait and landscape rendered with four presets: Classic, Noir, Golden and Dusk", caption: "One pair of photos, four presets: Classic, Noir, Golden, Dusk." }
-demo: darkroom
 links:
   - { label: "Source code on GitHub", href: "https://github.com/aiiotcenter/DoubleExposureGenerator" }
 metrics:
@@ -45,7 +44,3 @@ Darkroom Studio is a browser-based photo kiosk. A visitor takes a portrait with 
 ## Keeping it fast
 
 Blending two full-size photos pixel by pixel is heavy work for a kiosk browser. When the visitor presses *Develop*, the blend runs in a **Web Worker** on an **OffscreenCanvas**, so the page and its controls never freeze. Photos are scaled down before segmentation, since a 4K image costs memory without giving a better mask. Developing one exposure takes about two to three seconds.
-
-## Try it
-
-The demo above is a small reconstruction of the idea using CSS blend modes, so you can try it without a camera. The real kiosk does the same on canvas, with the subject segmented first.
